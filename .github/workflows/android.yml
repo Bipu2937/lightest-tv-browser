@@ -28,12 +28,14 @@ jobs:
           path: |
             app/build/outputs/apk/debug/*.apk
             app/build/outputs/apk/release/*.apk
-      - name: Publish release (version tags only)
-        if: startsWith(github.ref, 'refs/tags/v')
+      - name: Publish release
+        # On v* tags, or on pushes to the development branch (so a release exists without tagging by hand).
+        if: startsWith(github.ref, 'refs/tags/v') || github.ref == 'refs/heads/claude/sleepy-fermi-hz9eog'
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          cp app/build/outputs/apk/release/app-release.apk "LightestBrowser-${GITHUB_REF_NAME}.apk"
-          gh release create "$GITHUB_REF_NAME" "LightestBrowser-${GITHUB_REF_NAME}.apk" \
-            --title "Lightest Browser ${GITHUB_REF_NAME}" \
-            --notes "Sideload on Android TV: adb install the APK, or open it with the Downloader app. Debug-key signed. See README for controls."
+          if [[ "$GITHUB_REF" == refs/tags/* ]]; then TAG="$GITHUB_REF_NAME"; else TAG="v0.1.${{ github.run_number }}"; fi
+          cp app/build/outputs/apk/release/app-release.apk "LightestBrowser-${TAG}.apk"
+          gh release create "$TAG" "LightestBrowser-${TAG}.apk" --target "$GITHUB_SHA" \
+            --title "Lightest Browser ${TAG}" \
+            --notes "Sideload on Android TV: adb install the APK, or open it with the Downloader app. Debug-key signed. See the README for controls."
