@@ -86,8 +86,7 @@ final class DownloadHelper {
         try {
             DownloadManager dm = (DownloadManager) c.getSystemService(Context.DOWNLOAD_SERVICE);
             if (dm == null) return out;
-            Cursor cur = dm.query(new DownloadManager.Query()
-                    .orderBy(DownloadManager.COLUMN_LAST_MODIFIED_TIMESTAMP, DownloadManager.Query.ORDER_DESCENDING));
+            Cursor cur = dm.query(new DownloadManager.Query());
             try {
                 int iId = cur.getColumnIndex(DownloadManager.COLUMN_ID);
                 int iTitle = cur.getColumnIndex(DownloadManager.COLUMN_TITLE);
@@ -95,7 +94,7 @@ final class DownloadHelper {
                 int iDone = cur.getColumnIndex(DownloadManager.COLUMN_BYTES_DOWNLOADED_SO_FAR);
                 int iTotal = cur.getColumnIndex(DownloadManager.COLUMN_TOTAL_SIZE_BYTES);
                 int iMime = cur.getColumnIndex(DownloadManager.COLUMN_MEDIA_TYPE);
-                while (cur.moveToNext() && out.size() < 100) {
+                while (cur.moveToNext()) {
                     Item it = new Item();
                     it.id = cur.getLong(iId);
                     it.title = cur.getString(iTitle);
@@ -107,6 +106,11 @@ final class DownloadHelper {
                 }
             } finally { cur.close(); }
         } catch (Exception ignored) { }
+        // newest first (download ids only ever increase), capped for the UI
+        java.util.Collections.sort(out, new java.util.Comparator<Item>() {
+            @Override public int compare(Item a, Item b) { return a.id < b.id ? 1 : (a.id > b.id ? -1 : 0); }
+        });
+        while (out.size() > 100) out.remove(out.size() - 1);
         return out;
     }
 
