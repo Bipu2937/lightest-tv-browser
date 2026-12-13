@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#FF111419</color>
+    <color name="toolbar">#FF1B2029</color>
+    <color name="toolbar_private">#FF2E2150</color>
+    <color name="panel">#FF1A1F28</color>
+    <color name="row_focus">#FF33415C</color>
+    <color name="accent">#FFFB7A3C</color>
+    <color name="text">#FFEEF1F6</color>
+    <color name="text_dim">#FF9AA4B5</color>
+    <color name="good">#FF5BD08A</color>
+</resources>

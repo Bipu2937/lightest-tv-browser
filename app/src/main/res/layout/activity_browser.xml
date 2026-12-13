@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent"
+    android:background="@color/bg">
+
+    <LinearLayout
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:orientation="vertical">
+
+        <LinearLayout
+            android:id="@+id/toolbar"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@color/toolbar"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingLeft="8dp" android:paddingRight="8dp">
+
+            <ImageButton android:id="@+id/btn_back" style="@style/ToolbarButton"
+                android:src="@drawable/ic_back" android:contentDescription="Back" />
+            <ImageButton android:id="@+id/btn_forward" style="@style/ToolbarButton"
+                android:src="@drawable/ic_forward" android:contentDescription="Forward" />
+            <ImageButton android:id="@+id/btn_reload" style="@style/ToolbarButton"
+                android:src="@drawable/ic_reload" android:contentDescription="Reload" />
+
+            <LinearLayout
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:layout_marginLeft="6dp" android:layout_marginRight="6dp"
+                android:background="@drawable/bg_url"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+                <TextView android:id="@+id/private_tag"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_marginLeft="14dp"
+                    android:text="PRIVATE" android:textColor="#FFC8B6FF"
+                    android:textSize="12sp" android:textStyle="bold" android:visibility="gone" />
+                <AutoCompleteTextView android:id="@+id/url_bar"
+                    android:layout_width="0dp" android:layout_height="match_parent" android:layout_weight="1"
+                    android:background="@null"
+                    android:hint="Search or type address"
+                    android:textColorHint="@color/text_dim"
+                    android:textColor="@color/text"
+                    android:textSize="18sp"
+                    android:singleLine="true"
+                    android:selectAllOnFocus="true"
+                    android:inputType="textUri"
+                    android:imeOptions="actionGo|flagNoExtractUi"
+                    android:completionThreshold="1"
+                    android:paddingLeft="16dp" android:paddingRight="16dp"
+                    android:dropDownVerticalOffset="4dp" />
+            </LinearLayout>
+
+            <ImageButton android:id="@+id/btn_voice" style="@style/ToolbarButton"
+                android:src="@drawable/ic_mic" android:contentDescription="Voice search" />
+
+            <FrameLayout android:layout_width="56dp" android:layout_height="56dp">
+                <ImageButton android:id="@+id/btn_shield" style="@style/ToolbarButton"
+                    android:src="@drawable/ic_shield" android:contentDescription="Shields" />
+                <TextView android:id="@+id/shield_count"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="top|right"
+                    android:layout_marginTop="4dp" android:layout_marginRight="2dp"
+                    android:background="@drawable/badge" android:textColor="#FF111419"
+                    android:textSize="12sp" android:textStyle="bold"
+                    android:paddingLeft="5dp" android:paddingRight="5dp"
+                    android:text="0" />
+            </FrameLayout>
+
+            <FrameLayout android:layout_width="56dp" android:layout_height="56dp">
+                <ImageButton android:id="@+id/btn_tabs" style="@style/ToolbarButton"
+                    android:src="@drawable/ic_tabs" android:contentDescription="Tabs" />
+                <TextView android:id="@+id/tab_count"
+                    android:layout_width="wrap_content" android:layout_height="wrap_content"
+                    android:layout_gravity="center"
+                    android:textColor="@color/text" android:textSize="12sp" android:textStyle="bold"
+                    android:text="1" />
+            </FrameLayout>
+
+            <ImageButton android:id="@+id/btn_menu" style="@style/ToolbarButton"
+                android:src="@drawable/ic_menu" android:contentDescription="Menu" />
+        </LinearLayout>
+
+        <View android:id="@+id/progress"
+            android:layout_width="match_parent" android:layout_height="3dp"
+            android:background="@color/accent" android:visibility="invisible" />
+
+        <FrameLayout android:id="@+id/page_container"
+            android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1">
+            <app.lightest.tvbrowser.CursorView android:id="@+id/cursor"
+                android:layout_width="match_parent" android:layout_height="match_parent" />
+            <TextView android:id="@+id/hint"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_gravity="bottom|center_horizontal"
+                android:layout_marginBottom="24dp"
+                android:background="@drawable/bg_cursor_toast"
+                android:textColor="@color/text" android:textSize="18sp"
+                android:padding="12dp" android:visibility="gone" />
+        </FrameLayout>
+
+        <LinearLayout android:id="@+id/find_bar"
+            android:layout_width="match_parent" android:layout_height="56dp"
+            android:background="@color/toolbar" android:gravity="center_vertical"
+            android:orientation="horizontal" android:visibility="gone"
+            android:paddingLeft="8dp" android:paddingRight="8dp">
+            <EditText android:id="@+id/find_input"
+                android:layout_width="0dp" android:layout_height="44dp" android:layout_weight="1"
+                android:background="@drawable/bg_url" android:hint="Find in page"
+                android:textColorHint="@color/text_dim" android:textColor="@color/text"
+                android:textSize="18sp" android:singleLine="true"
+                android:imeOptions="actionSearch|flagNoExtractUi"
+                android:paddingLeft="16dp" android:paddingRight="16dp" />
+            <TextView android:id="@+id/find_count"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:minWidth="72dp" android:gravity="center"
+                android:textColor="@color/text_dim" android:textSize="16sp" />
+            <ImageButton android:id="@+id/find_prev" style="@style/ToolbarButton"
+                android:src="@drawable/ic_up" android:contentDescription="Previous match" />
+            <ImageButton android:id="@+id/find_next" style="@style/ToolbarButton"
+                android:src="@drawable/ic_down" android:contentDescription="Next match" />
+            <ImageButton android:id="@+id/find_close" style="@style/ToolbarButton"
+                android:src="@drawable/ic_close" android:contentDescription="Close find" />
+        </LinearLayout>
+    </LinearLayout>
+
+    <FrameLayout android:id="@+id/video_container"
+        android:layout_width="match_parent" android:layout_height="match_parent"
+        android:background="#FF000000" android:visibility="gone" />
+</FrameLayout>
